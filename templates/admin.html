@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <title>Admin - Leads</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; max-width: 1000px; margin: auto; }
+      table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+      th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+      th { background: #f5f5f5; }
+      form { display:inline; }
+      .btn { padding: 8px 12px; border-radius: 6px; background: #2b8aef; color: white; border: none; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h2>Admin - Leads</h2>
+    <p>Lista de leads capturados pelo bot.</p>
+    <form method="post" action="/admin/clear"><button class="btn" type="submit">Limpar leads</button></form>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Telefone</th><th>Origem</th><th>Anotação</th><th>Criado em</th></tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+        <tr>
+          <td>{{ lead.id }}</td>
+          <td>{{ lead.phone }}</td>
+          <td>{{ lead.source }}</td>
+          <td>{{ lead.note }}</td>
+          <td>{{ lead.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

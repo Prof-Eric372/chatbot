@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <title>Demo Bot Genérico - Noronha Automations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+      .chat { border: 1px solid #ddd; padding: 16px; border-radius: 8px; }
+      .msg { margin: 8px 0; }
+      .user { color: white; background: #2b8aef; padding: 8px 12px; display:inline-block; border-radius: 12px; }
+      .bot { color: #333; background: #f1f1f1; padding: 8px 12px; display:inline-block; border-radius: 12px; }
+      input, button { padding: 8px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <h2>Demo Bot Genérico - Noronha Automations</h2>
+    <p>Envie uma mensagem para simular o usuário (como se viesse do WhatsApp).</p>
+    <div class="chat" id="chatbox">
+      <div class="msg bot"><strong>Bot:</strong> Olá! Envie uma mensagem para começar a simulação.</div>
+    </div>
+    <div style="margin-top:16px;">
+      <input id="from" placeholder="Número do usuário (ex: +5511999999999)" style="width: 60%">
+      <input id="text" placeholder="Mensagem..." style="width: 30%">
+      <button onclick="send()">Enviar</button>
+    </div>
+
+    <script>
+      async function send(){
+        const from = document.getElementById("from").value || "+5511999999999";
+        const text = document.getElementById("text").value || "Oi";
+        const res = await fetch('/demo/send', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({from_number: from, text: text})
+        });
+        const data = await res.json();
+        const chatbox = document.getElementById("chatbox");
+        const userDiv = document.createElement("div");
+        userDiv.className = "msg user";
+        userDiv.innerHTML = "<strong>Você:</strong> " + text;
+        chatbox.appendChild(userDiv);
+        const botDiv = document.createElement("div");
+        botDiv.className = "msg bot";
+        botDiv.innerHTML = "<strong>Bot:</strong> " + data.reply.replace(/\n/g,'<br/>');
+        chatbox.appendChild(botDiv);
+        window.scrollTo(0,document.body.scrollHeight);
+      }
+    </script>
+  </body>
+</html>
